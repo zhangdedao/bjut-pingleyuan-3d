@@ -1,11 +1,13 @@
 # 北京工业大学平乐园校区 3D
 
+**[在线游览北工大平乐园 3D 校园 →](https://zhangdedao.github.io/bjut-pingleyuan-3d/)** · 在桌面浏览器打开即可游览。
+
 在浏览器里游览北京工业大学平乐园校本部和西区。可以从空中看校园布局，也可以沿银杏大道步行，查看宿舍、教学楼和运动场。校园图鉴收录 **87 条建筑、构筑物与候选位置记录**，模型路网有 **97 个可导航地点**。
 
 ## 下载
 
-- **直接游览** 下载 HTML，用支持 WebGL 的桌面浏览器打开。地图、导航和季节切换可离线使用。[下载北工大平乐园 3D 校园 HTML](https://github.com/zhangdedao/bjut-pingleyuan-3d/releases/latest/download/BJUT-Pingleyuan-3D-Campus.html)
-- **游览和查资料** 下载 ZIP 并完整解压，双击根目录的 `北工大平乐园3D校园.html`。随包附上逐栋核对、模型前后对照和资料索引。[下载完整离线包](https://github.com/zhangdedao/bjut-pingleyuan-3d/releases/latest/download/BJUT-Pingleyuan-3D-Offline.zip)
+- **单文件离线版** 下载 HTML，用支持 WebGL 的桌面浏览器打开。地图、导航和季节切换可离线使用。[下载北工大平乐园 3D 校园 HTML](https://github.com/zhangdedao/bjut-pingleyuan-3d/releases/latest/download/BJUT-Pingleyuan-3D-Campus.html)
+- **带资料的离线包** 下载 ZIP 并完整解压，双击根目录的 `北工大平乐园3D校园.html`。随包附上逐栋核对、模型前后对照和资料索引。[下载完整离线包](https://github.com/zhangdedao/bjut-pingleyuan-3d/releases/latest/download/BJUT-Pingleyuan-3D-Offline.zip)
 
 ![平乐园校区三维模型鸟瞰](docs/images/campus-preview.jpg)
 
