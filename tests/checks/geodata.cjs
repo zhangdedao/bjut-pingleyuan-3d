@@ -5,7 +5,7 @@ const assert = require('node:assert/strict');
 const vm = require('node:vm');
 
 // node verify-data.cjs [entry.html] [repository root]
-const entry = process.argv[2] || path.join(__dirname,'..','BJUT_Pingleyuan_3D_optimized.html');
+const entry = process.argv[2] || path.join(__dirname,'..','..','北工大平乐园3D校园.html');
 const project = process.argv[3] || path.dirname(entry);
 const html = fs.readFileSync(entry,'utf8');
 const DATA = JSON.parse(html.match(/<script>const DATA=(.*);<\/script>/)[1]);

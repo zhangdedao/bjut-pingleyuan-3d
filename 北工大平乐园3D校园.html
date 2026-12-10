@@ -1,4 +1,27 @@
 <!doctype html>
+<!-- Three.js (embedded)
+The MIT License
+
+Copyright © 2010–2023 Three.js Authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the “Software”), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
@@ -279,7 +302,7 @@ body.cinema-tour #cinema-vignette{opacity:1}
 </div></dialog>
 <dialog id="credits"><div class="modal"><header><h2>地图资料与建模说明</h2><button class="icon close" aria-label="关闭">×</button></header>
  <p id="coverage"></p>
- <p><a href="建筑逐栋核对.html" target="_blank" rel="noopener">逐栋核对 · 建筑轮廓、尺寸与来源</a></p>
+ <p><a href="docs/compare/建筑逐栋核对.html" target="_blank" rel="noopener">逐栋核对 · 建筑轮廓、尺寸与来源</a></p>
  <p>建筑平面依据地理数据与卫星影像。楼宇卡片附有外立面、设计案例和工程资料的来源链接，打开外部来源需要联网。公开版不附地图截图、第三方实拍或扫描纹理。科学楼、逸夫图书馆、校医院、三教和奥运场馆标注了公开工程尺寸，缺少工程数据的楼宇标注模型估高。场景可游览建筑外部和开放场地。</p>
  <details><summary>按楼宇查看立面、剖面与尺寸资料</summary><ul><li><strong>逸夫图书馆</strong><br>设计方发布立面图、剖面图和摄影。年鉴给出 23.9 m 檐高。地上楼层按设计方的五层口径。屋顶采光位置曾参考项目影像。<br><a target="_blank" rel="noopener" href="https://www.archina.com/index.php?a=show&amp;g=works&amp;id=9872&amp;m=index">建筑设计图</a> · <a target="_blank" rel="noopener" href="https://admissions.bjut.edu.cn/__local/D/21/E4/8EC3A0C2D387811EF79A842B9B8_9EF60F6C_99192.jpg">校方斜拍</a> · <a target="_blank" rel="noopener" href="https://zjw.beijing.gov.cn/bjjs/resource/cms/article/10933504/325829211/2022062910125428584.pdf#page=92">建设年鉴</a> · <a target="_blank" rel="noopener" href="https://www.gooood.cn/interior-design-of-yifu-library-in-beijing-university-of-technology-by-wau-design.htm">室内剖轴测</a></li>
 <li><strong>校医院</strong><br>设计方给出 22 m 建筑高度。地面照片可核对入口雨篷、红砖花格与白色种植格栅。<br><a target="_blank" rel="noopener" href="https://10atelier.cadg.com.cn/cn/project/detail/100/">设计说明</a> · <a target="_blank" rel="noopener" href="https://ishare.ifeng.com/c/s/v002fFhCeXLu7Z7iH8eRWQYAWXEPjCYPdzuQ8i-_4LDJlJCw__">立面实拍</a></li>
@@ -291,9 +314,9 @@ body.cinema-tour #cinema-vignette{opacity:1}
 <li><strong>西区与跨西大望路人行天桥</strong><br>结合西区高精航拍阴影反演校准基础楼 36 m 高度、建工西楼锯齿采光天窗，并按 OSM 矢量坐标重建跨西大望路南北两座过街人行天桥。<br><a target="_blank" rel="noopener" href="https://admissions.bjut.edu.cn/xysh/bgdyx/xydt.htm">北工大官方实景图集</a></li></ul></details>
  <ul>
    <li><a target="_blank" rel="noopener" href="https://yanzhao.bjut.edu.cn/info/1021/1178.htm">北京工业大学 · 平乐园校区总平面图</a></li>
-  <li><a target="_blank" rel="noopener" href="银杏大道四季.html">银杏大道 · 同机位季节对照</a></li>
- <li><a target="_blank" rel="noopener" href="南看台与信息楼实景对照.html">南看台与信息楼东楼 · 同机位对照</a></li>
- <li><a target="_blank" rel="noopener" href="三处实景改模对照.html">西门与两栋宿舍 · 机位与建模记录</a></li>
+  <li><a target="_blank" rel="noopener" href="docs/compare/银杏大道四季.html">银杏大道 · 同机位季节对照</a></li>
+ <li><a target="_blank" rel="noopener" href="docs/compare/南看台与信息楼实景对照.html">南看台与信息楼东楼 · 同机位对照</a></li>
+ <li><a target="_blank" rel="noopener" href="docs/compare/三处实景改模对照.html">西门与两栋宿舍 · 机位与建模记录</a></li>
   <li><a target="_blank" rel="noopener" href="https://admissions.bjut.edu.cn/xysh/bgdyx/xydt.htm">北京工业大学 · 校园实景</a></li>
   <li><a target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright">© OpenStreetMap 贡献者 · 校园与周边地理数据 · ODbL</a> · <button id="data-export" class="action">导出场景 JSON</button> <button id="footprint-export" class="action">导出校园楼宇 GeoJSON</button></li>
   <li><a target="_blank" rel="noopener" href="https://polyhaven.com/license">Poly Haven · CC0 植物网格（材质与天空在本地生成）</a></li>
@@ -8400,19 +8423,19 @@ function choose(id,go=false){
   if(o.id==='543815681')references.unshift(['礼堂广场轴线实景 · 下层门厅外侧开敞','https://www.sohu.com/a/582027144_121118946']);
   if(o.id==='m-08')references.unshift(['2015年春华路实景 · 看台南翼外梯与平台（尺寸为模型估计）','https://map.baidu.com/search/%E5%8C%97%E4%BA%AC%E5%B7%A5%E4%B8%9A%E5%A4%A7%E5%AD%A6%20%E5%8D%97%E7%94%B0%E5%BE%84%E5%9C%BA/@12967622.32,4820783.68,19z#panoid=09002200001504060648221015O&panotype=street&heading=113&pitch=6&l=13&tn=B_NORMAL_MAP&sc=0&newmap=1&shareurl=1&pid=09002200001504060648221015O']);
   if(o.id==='1047336482')references.unshift(['校方南田径场实景：看台两翼与场边建筑','https://english.bjut.edu.cn/info/1067/2142.htm'],['校方招生简章：南翼露天阶梯（PDF 第3页）','https://isa.bjut.edu.cn/__local/B/6B/58/9A2B30857EA22626057F61CE2A2_2C41D565_1177110.pdf#page=3']);
-  if(o.id==='1047352414')references.unshift(['机电楼实拍与 D1 / D2 同机位对照','机电楼临街实景对照.html#mechanicalstreet']);
-  if(o.id==='1047352414')references.unshift(['临街天桥 · 南梯与北向坡道对照','西大望路天桥实景对照.html#bridgewestnorth']);
-  if(o.id==='1047352414')references.unshift(['机电楼北低翼 · 街景与同机位对照','机电楼北低翼实景对照.html#mechanicallow']);
-  if(o.id==='1318101659')references.unshift(['留学生公寓 · 临街与内院实景对照','留学生公寓实景对照.html#internationalfront']);
+  if(o.id==='1047352414')references.unshift(['机电楼实拍与 D1 / D2 同机位对照','docs/compare/机电楼临街实景对照.html#mechanicalstreet']);
+  if(o.id==='1047352414')references.unshift(['临街天桥 · 南梯与北向坡道对照','docs/compare/西大望路天桥实景对照.html#bridgewestnorth']);
+  if(o.id==='1047352414')references.unshift(['机电楼北低翼 · 街景与同机位对照','docs/compare/机电楼北低翼实景对照.html#mechanicallow']);
+  if(o.id==='1318101659')references.unshift(['留学生公寓 · 临街与内院实景对照','docs/compare/留学生公寓实景对照.html#internationalfront']);
   const dormEvidenceView={'442376445':'d8entry','442376455':'d9west'}[o.id];
-  if(dormEvidenceView)references.unshift(['实拍与 C1 / D1 同机位对照','宿舍西端实景对照.html#'+dormEvidenceView]);
+  if(dormEvidenceView)references.unshift(['实拍与 C1 / D1 同机位对照','docs/compare/宿舍西端实景对照.html#'+dormEvidenceView]);
   const fieldView={'m-08':'stand-front','442376449':'east-front'}[o.id];
-  if(fieldView)references.unshift(['南看台与信息楼 · 实拍及模型对照','南看台与信息楼实景对照.html#'+fieldView]);
+  if(fieldView)references.unshift(['南看台与信息楼 · 实拍及模型对照','docs/compare/南看台与信息楼实景对照.html#'+fieldView]);
   const revisionView={'442376457':'d12sw','852324686':'d14nw','west':'west'}[o.id];
-  if(revisionView)references.unshift(['本轮实景与新旧模型对照','三处实景改模对照.html#'+revisionView]);
+  if(revisionView)references.unshift(['本轮实景与新旧模型对照','docs/compare/三处实景改模对照.html#'+revisionView]);
   if(o.polygon && (o.zone==='main'||o.zone==='west')){
    const place=baiduBuildingPlaces[o.id];
-   references.unshift(['逐栋核对 · 平面与立面依据','建筑逐栋核对.html#'+encodeURIComponent(o.id)]);
+   references.unshift(['逐栋核对 · 平面与立面依据','docs/compare/建筑逐栋核对.html#'+encodeURIComponent(o.id)]);
    if(place)references.splice(1,0,[place[1]?'百度地图 · 本栋地点':'百度地图 · 楼栋周边',place[0]]);
   }
   if(o.osmWay)references.push(['OSM 平面轮廓','https://www.openstreetmap.org/way/'+o.osmWay]);

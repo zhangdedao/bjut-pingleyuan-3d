@@ -62,7 +62,7 @@ function draw(row){
   const bd=data.baidu.rows[row.id];$('bdLink').href=bd.url;$('bdLink').textContent=bd.poi?'在百度地图查看此地点':'在百度地图查看楼栋周边';
   $('mapHint').textContent='↑ 北　·　两图同尺度。';
   $('visit').textContent=groupView?'在三维校园中查看平台':'在三维校园中定位';
-  $('visit').href=groupView?'BJUT_Pingleyuan_3D_optimized.html?camera=artdeck':'BJUT_Pingleyuan_3D_optimized.html?spot='+encodeURIComponent(row.id)+'&view=orbit';
+  $('visit').href=groupView?'../../北工大平乐园3D校园.html?camera=artdeck':'../../北工大平乐园3D校园.html?spot='+encodeURIComponent(row.id)+'&view=orbit';
   $('eastControls').hidden=!isEast;$('eastInfo').hidden=!groupView;
   $('singleScope').setAttribute('aria-pressed',String(!groupView));$('groupScope').setAttribute('aria-pressed',String(groupView));
   $('model').setAttribute('aria-label',groupView?'东区五栋、共享平台、工作室与连桥的网格高度投影':row.name+'的网格高度投影');
