@@ -7,3 +7,6 @@ raw_satellite_data/
 comparison_overlays/
 *.pending
 *.log
+dist/
+_site/
+release-staging/

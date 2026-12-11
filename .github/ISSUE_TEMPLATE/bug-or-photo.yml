@@ -1,0 +1,45 @@
+name: 建筑纠错 / 补充实景机位
+description: 反馈模型穿模、楼宇外观出入，或提供校园实拍照片协助校对
+title: "[校对] "
+labels: ["campus-feedback"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢校友 / 在校生帮忙抓虫！本项目是作者平时拿多余 GPT 额度随手攒出来的，发现穿模、漏楼或老资料偏差都可以直接提在这里。
+
+  - type: dropdown
+    id: type
+    attributes:
+      label: 反馈类型
+      options:
+        - 穿模 / 几何显示异常
+        - 建筑外观 / 入口与现状不符
+        - 补充待核机位实拍照片
+        - 导航路线 / 楼宇名称纠错
+        - 其他建议
+    validations:
+      required: true
+
+  - type: input
+    id: location
+    attributes:
+      label: 涉及建筑或位置
+      placeholder: 例如：13 号宿舍西墙、第一教学楼南侧入口、西门外天桥
+    validations:
+      required: true
+
+  - type: input
+    id: camera
+    attributes:
+      label: 对应视角链接（可选）
+      description: 可粘贴在线页带有 ?camera= 或 ?spot= 参数的网址
+      placeholder: https://zhangdedao.github.io/bjut-pingleyuan-3d/?camera=...
+
+  - type: textarea
+    id: details
+    attributes:
+      label: 具体描述与实拍参考
+      description: 简述问题现象；如果有现场实拍图或公开参考链接，可直接拖入文本框上传。
+    validations:
+      required: true

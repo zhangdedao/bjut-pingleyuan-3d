@@ -1,7 +1,7 @@
 'use strict';
 const path=require('node:path');
 const {spawnSync}=require('node:child_process');
-const file=path.resolve(process.argv[2]||path.join(__dirname,'..','北工大平乐园3D校园.html'));
+const file=path.resolve(process.argv[2]||path.join(__dirname,'..','dist','index.html'));
 const project=path.resolve(process.argv[3]||path.dirname(file));
 const checks=path.join(__dirname,'checks');
 for(const name of ['geodata','roofs','geometry','rendering','navigation','connectivity']){

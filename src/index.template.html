@@ -1,0 +1,204 @@
+<!doctype html>
+<!-- Three.js (embedded)
+The MIT License
+
+Copyright © 2010–2023 Three.js Authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the “Software”), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#172620">
+<title>北工大 · 平乐园 3D 校园</title>
+<style>{{INLINE_STYLE}}</style>
+</head>
+<body>
+<div id="world" aria-label="北京工业大学平乐园校区三维场景"></div><div id="shade"></div><div id="labels"></div><div id="cross" hidden></div>
+<header class="top">
+  <div class="brand"><div class="mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19h18M5 16V9l7-4 7 4v7M3 10l9-5 9 5M9 16v-5h6v5M12 6v2"/></svg></div><div><h1>北京工业大学</h1><p>平乐园校区 · 3D 校园</p></div></div>
+  <nav class="pill toolbar" aria-label="游览模式"><button id="orbit" aria-pressed="true">鸟瞰</button><button id="walk" aria-pressed="false">步行</button><button id="fly" aria-pressed="false">飞行</button><button id="cinema-btn" class="cinema-entry" aria-pressed="false" title="进入电影级自动运镜沉浸游览">游览</button><span class="divider"></span><select id="season-quick" aria-label="切换校园季节" title="切换校园季节"><option value="auto" id="quick-calendar">当季</option><option value="spring">春季</option><option value="summer">夏季</option><option value="autumn">秋季</option><option value="winter">冬季</option></select><button id="time" class="small">晴天</button><button id="sun-toggle" aria-label="微调日照时刻" title="微调日照时刻" aria-controls="sun-widget" aria-expanded="false">☀</button><button id="views" class="small">取景</button><button id="settings" class="small" aria-label="画质与操作设置">设置</button></nav>
+</header>
+<aside id="atlas" class="sheet" aria-label="校园图鉴">
+  <div class="atlas-head"><h2>校园图鉴</h2><button class="icon" id="hide-atlas" aria-label="收起图鉴">−</button></div>
+  <div class="tabs" role="tablist"><button class="tab" role="tab" id="landmark-tab" aria-selected="true">地标</button><button class="tab" role="tab" id="buildings-tab" aria-selected="false">全部楼宇</button></div>
+  <div id="cat-filter" role="group" aria-label="楼宇功能分类" hidden>
+   <button type="button" data-category="all" aria-pressed="true">全部</button><button type="button" data-category="teach" aria-pressed="false">教学</button><button type="button" data-category="research" aria-pressed="false">科研</button><button type="button" data-category="dorm" aria-pressed="false">住宿</button><button type="button" data-category="dining" aria-pressed="false">餐饮</button><button type="button" data-category="sport" aria-pressed="false">体育</button><button type="button" data-category="service" aria-pressed="false">服务</button>
+  </div>
+  <label class="search"><input id="search" type="search" autocomplete="off" placeholder="搜索楼宇或简称" aria-label="搜索楼宇或简称"></label>
+  <div class="list" id="places"></div>
+  <div class="footnote"><span id="catalog-count"></span><button id="sources">资料与建模说明</button></div>
+</aside>
+<button class="pill" id="reopen" hidden>校园图鉴</button><button id="leave-clean" class="pill close-clean" hidden>恢复界面</button>
+<div class="right">
+ <section id="sun-widget" class="sunbox sheet" aria-label="日照时刻" hidden>
+  <output id="sun-clock" for="sun-hour">11:30</output>
+  <input id="sun-hour" type="range" min="0" max="23.983333333333" step="0.016666666666667" value="11.5" aria-label="日照时刻">
+  <button id="sun-reset" class="compact-action" type="button">航拍时刻</button>
+  <button id="sun-follow" class="compact-action sun-follow" type="button" aria-pressed="true">跟随北京时间</button>
+ </section>
+ <section class="mapbox sheet" id="mapbox"><div class="map-top"><span>校园地图</span><button id="map-heading" class="icon" aria-label="切换地图朝向" title="切换 北朝上／视角朝上">⟲</button><button id="hide-map" class="icon" aria-label="收起地图">−</button></div><canvas id="map" width="420" height="358" aria-label="校园小地图，点击跳转"></canvas><div class="map-bottom"><span>点击地图定位</span><span id="coords">N ↑</span></div><a class="map-credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a></section>
+</div>
+<div id="tour-bar" class="sheet" hidden><div class="target-text"><b id="tour-title"></b><span id="tour-progress"></span></div><button class="action" id="tour-next">下一站</button><button id="tour-stop" class="icon" aria-label="结束导览">×</button></div>
+<div id="cinema-vignette" hidden aria-hidden="true"></div>
+<div id="cinema-pin" hidden aria-hidden="true"><div class="cinema-pin-badge"><strong id="cinema-pin-name"></strong><span id="cinema-pin-sub"></span></div><div class="cinema-pin-stem"></div><div class="cinema-pin-anchor"></div></div>
+<header id="cinema-top" hidden aria-label="沉浸游览控制">
+ <span class="cinema-dot" aria-hidden="true"></span>
+ <span id="cinema-chapter">01 / 11 · 校园全景启程</span>
+ <span class="cinema-sep" aria-hidden="true"></span>
+ <button id="cinema-time" class="cinema-pill-btn" type="button" title="切换光照氛围">晴天</button>
+ <button id="cinema-speed" class="cinema-pill-btn" type="button" title="切换巡游速度">1.0×</button>
+ <button id="cinema-exit" class="cinema-pill-btn cinema-exit-btn" type="button">退出游览</button>
+</header>
+<aside id="cinema-card" hidden aria-live="polite">
+ <div class="cinema-kicker"><span id="cinema-card-tag"></span><span id="cinema-card-meta"></span></div>
+ <h2 id="cinema-card-title"></h2>
+ <div id="cinema-card-sub"></div>
+ <p id="cinema-card-desc"></p>
+ <div class="cinema-card-foot"><button id="cinema-focus-here" type="button">停在这里细看</button><span class="cinema-drag-hint">拖动画面可轻微环顾</span></div>
+</aside>
+<footer id="cinema-dock" hidden aria-label="游览进度控制">
+ <div class="cinema-controls">
+  <button id="cinema-prev" class="cinema-icon-btn" type="button" title="上一站" aria-label="上一站">⏮</button>
+  <button id="cinema-toggle" class="cinema-icon-btn cinema-play-btn" type="button" title="暂停或继续 (Space)" aria-label="暂停">❚❚</button>
+  <button id="cinema-next" class="cinema-icon-btn" type="button" title="下一站" aria-label="下一站">⏭</button>
+ </div>
+ <div id="cinema-track-wrap" role="slider" aria-label="巡游进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+  <div id="cinema-track"><div id="cinema-fill"></div><div id="cinema-ticks"></div><div id="cinema-thumb"></div></div>
+ </div>
+ <span id="cinema-clock">00:00 / 02:12</span>
+ <button id="cinema-loop" class="cinema-icon-btn" type="button" aria-pressed="true" title="循环游览开关" aria-label="循环游览">↻</button>
+</footer>
+<div id="target" class="sheet" hidden><div class="target-text"><b id="target-name"></b><span id="target-detail"></span><span id="target-meta" class="target-meta"></span><span id="target-sources" class="target-sources" hidden></span></div><button id="clear" class="icon" aria-label="清除选中">×</button>
+ <div id="target-shots" aria-label="模型取景机位" hidden></div>
+ <div id="target-actions"><button class="action" id="visit">前往</button><button id="route-start" class="compact-action" type="button" aria-pressed="false">设为起点</button><button id="route-go" class="action" type="button">导航到此</button></div>
+</div>
+<div id="route-bar" class="sheet" hidden><span id="route-summary" role="status"></span><button id="route-clear" class="compact-action" type="button">清除</button></div>
+<div class="hints"><span id="mode-hint"></span><span class="keyboard" id="control-hint"></span><button id="reset">复位</button></div>
+<div class="mobile-controls" hidden id="touch-controls" role="group" aria-label="移动方向">
+ <button data-key="Space" class="fly-altitude" aria-label="上升">升</button><button data-key="KeyW" aria-label="前进">↑</button><button data-key="KeyC" class="fly-altitude" aria-label="下降">降</button>
+ <button data-key="KeyA" aria-label="左移">←</button><button data-key="KeyS" aria-label="后退">↓</button><button data-key="KeyD" aria-label="右移">→</button>
+</div>
+<dialog id="views-dialog"><div class="modal views"><header><h2>校园取景</h2><button class="icon close" aria-label="关闭">×</button></header>
+ <button data-camera="overview"><strong>全校鸟瞰</strong><span>校本部与西区</span></button>
+ <button data-camera="dormcourts"><strong>10、11 号宿舍天井</strong><span>斜看三个天井、两道横接和两端玻璃梯间</span></button>
+ <button data-camera="d8entry"><strong>8 号宿舍 · 西南入口</strong><span>上下圆窗与格构雨篷</span></button>
+ <button data-camera="d9west"><strong>9 号宿舍 · 西侧门厅</strong><span>双弧挑檐与弧形台阶</span></button>
+ <button data-camera="d12sw"><strong>12 号宿舍 · 西南弧形门厅</strong><span>实景对照机位</span></button>
+ <button data-camera="d12nw"><strong>12 号宿舍 · 北窗带与西山墙</strong><span>实景对照机位</span></button>
+ <button data-camera="stand-front"><strong>南看台 · 跑道侧全景</strong><span>实景对照机位</span></button>
+ <button data-camera="stand-podium"><strong>南看台 · 主席台</strong><span>实景对照机位</span></button>
+ <button data-camera="stand-rear"><strong>南看台 · 春华路背面</strong><span>实景对照机位</span></button>
+ <button data-camera="east-front"><strong>信息楼东楼 · 双入口</strong><span>实景对照机位</span></button>
+ <button data-camera="east-detail"><strong>信息楼东楼 · 门檐与窗框</strong><span>实景对照机位</span></button>
+ <button data-camera="d13west"><strong>13 号宿舍 · 西入口花格</strong><span>从北田径场东沿向东看</span></button>
+ <button data-camera="d14eastdoor"><strong>14 号宿舍 · 东段门旁窗网</strong><span>从北侧通道向南看</span></button>
+ <button data-camera="d14nw"><strong>14 号宿舍 · 西北角与北立面</strong><span>实景对照机位</span></button>
+ <button data-camera="d14front"><strong>14 号宿舍 · 北研楼西端入口</strong><span>实景对照机位</span></button>
+ <button data-camera="dormfacade"><strong>北操场旁的宿舍立面</strong><span>从跑道北侧看朝南的绿玻璃凸窗</span></button>
+ <button data-camera="southfootball"><strong>南场球门</strong><span>从南端球网后看中圈与对侧球门</span></button>
+ <button data-camera="northfootball"><strong>北场球门</strong><span>从训练门与端线看条纹草坪</span></button>
+ <button data-camera="sandpit"><strong>南场跳远沙坑</strong><span>沿助跑道看起跳板与着砂区</span></button>
+ <button data-camera="podium"><strong>南场主席台</strong><span>从跑道边看棚底、主席台和观众席</span></button>
+ <button data-camera="eaststreet"><strong>校本部东门</strong><span>从道路看竖向校名碑与门岗</span></button>
+ <button data-camera="northstands"><strong>北场看台</strong><span>中央顶棚与两翼露天阶梯</span></button>
+ <button data-camera="fieldstands"><strong>南田径场看台</strong><span>从跑道东侧看草坪、蓝座与顶篷</span></button>
+ <button data-camera="trackfence"><strong>南场东网 · 跑道侧</strong><span>沿直道看绿网、横杆和后方树列</span></button>
+ <button data-camera="trackfencereverse"><strong>南场东网 · 场外侧</strong><span>从东侧树列向西南回看跑道</span></button>
+ <button data-camera="southbathcontext"><strong>南看台南端</strong><span>从西南侧看露天阶梯，浴室门址待核</span></button>
+ <button data-camera="meallocker"><strong>西门取餐柜示意</strong><span>学生提到西门取餐，柜体位置与外观待核</span></button>
+ <button data-camera="weststreetnorth"><strong>西门外 · 向北看天桥</strong><span>从西大望路东侧比较西门与天桥方位</span></button>
+ <button data-camera="stadium"><strong>奥运场馆</strong><span>观景台与金属屋面</span></button>
+ <button data-camera="artdeck"><strong>艺术工作室平台</strong><span>三处合院与西侧大台阶</span></button>
+ <button data-camera="library"><strong>逸夫图书馆</strong><span>入口、格栅与采光顶</span></button>
+ <button data-camera="gate"><strong>南门与科学楼</strong><span>沿主轴向北</span></button>
+ <button data-camera="science"><strong>日新广场</strong><span>斜拉雨篷与双层飞翼</span></button>
+ <button data-camera="auditorium"><strong>大礼堂与初心广场</strong><span>白色巨框门廊与草坪</span></button>
+ <button data-camera="info"><strong>信息楼庭院</strong><span>圆舷窗与环形中心绿地</span></button>
+ <button data-camera="east"><strong>第四教学楼</strong><span>西端楼梯与空中连桥</span></button>
+ <button data-camera="art"><strong>艺术楼</strong><span>棕红百叶与深凹窗格</span></button>
+ <button data-camera="redflags"><strong>三面红旗</strong><span>弧形红砖楼群与绿屋顶</span></button>
+ <button data-camera="westclock"><strong>西门钟楼与题名墙</strong><span>从西侧看题名、开口和钟楼的两个钟面</span></button>
+ <button data-camera="internationalfront"><strong>西区留学生公寓 · 临街正面</strong><span>北端挂牌塔楼、玻璃门厅与南侧浅色柱廊</span></button>
+ <button data-camera="internationalcourtyard"><strong>西区留学生公寓 · 俯看中庭</strong><span>从上方看原来被整块屋顶遮住的开敞内院</span></button>
+ <button data-camera="mechanicallow"><strong>西区机电楼 · 北侧低翼</strong><span>两层低翼与南高翼的屋面落差</span></button>
+ <button data-camera="mechanicaljoin"><strong>西区机电楼 · 高低翼交接</strong><span>斜俯看外露山墙与两段屋面</span></button>
+ <button data-camera="mechanicalstreet"><strong>西区机电楼 · 临街东立面</strong><span>西大望路机位：成排窗列与端部竖窗</span></button>
+ <button data-camera="mechanicalupper"><strong>西区机电楼 · 上层窗带</strong><span>近看浅色窗间柱和连续出挑窗沿</span></button>
+ <button data-camera="bridgewestnorth"><strong>工业大学天桥 · 北向坡道</strong><span>西侧原南梯保留，另有一段沿路向北的坡道</span></button>
+ <button data-camera="bridgenorthlanding"><strong>工业大学天桥 · 北侧坡底</strong><span>看坡道落向西侧人行道</span></button>
+ <button data-camera="bridgewalkstart"><strong>工业大学天桥 · 从北端试走</strong><span>切到步行，站在坡底朝向桥面</span></button>
+ <button data-camera="westbridge"><strong>西区与过街天桥</strong><span>西大望路天桥与基础楼</span></button>
+ <button data-camera="ginkgo"><strong>银杏大道</strong><span>步行视角</span></button>
+ <button data-camera="lake"><strong>月亮湖</strong><span>木质栈桥与水岸视角</span></button>
+ <button id="start-tour"><strong>沉浸运镜游览</strong><span>自动平滑航拍全校 11 大地标，约 2 分钟</span></button>
+ <button id="clean-view"><strong>隐藏界面</strong><span>按 H 恢复</span></button>
+</div></dialog>
+<div id="toast" hidden role="status"></div><div id="loading" role="status">正在生成校园场景…</div>
+<dialog id="preferences"><div class="modal"><header><h2>画质与操作</h2><button class="icon close" aria-label="关闭">×</button></header>
+ <div class="setting"><label for="quality">渲染质量</label><select id="quality"><option value="ultra">极致 · HDR 与接触阴影</option><option value="high">高 · 默认光照</option><option value="basic">兼容 · 简化光照</option></select></div>
+ <div class="setting"><label for="smooth-motion">高画质移动重投影</label><input id="smooth-motion" type="checkbox" checked></div>
+ <div class="setting"><label for="campus-season" title="顶部选季用于本次浏览。在这里选择会记住季节。">校园季节（记住选择）</label><select id="campus-season"><option id="calendar-season" value="auto">随北京月份</option><option value="spring">春季</option><option value="summer">夏季</option><option value="autumn">秋季</option><option value="winter">冬季</option></select></div>
+ <div class="setting"><label for="campus-snow">冬季雪景（模拟）</label><select id="campus-snow"><option value="clear">无雪</option><option value="settled">雪后积雪</option><option value="falling">飘雪与积雪</option></select></div>
+ <div class="setting"><label for="show-labels">地标标注</label><input id="show-labels" type="checkbox" checked></div>
+ <div class="setting"><label for="light-time">光照时段</label><select id="light-time"><option value="auto">跟随北京时间</option><option value="day">晴天</option><option value="gold">日落</option><option value="night">夜景</option><option value="rain">雨后</option><option value="custom" disabled hidden>自定义日照</option></select></div>
+ <div class="setting sun-setting"><label for="sun-hour-preferences">日照时刻</label><input id="sun-hour-preferences" type="range" min="0" max="23.983333333333" step="0.016666666666667" value="11.5"><output id="sun-clock-preferences" for="sun-hour-preferences">11:30</output><button id="sun-reset-preferences" class="compact-action" type="button">航拍时刻</button></div>
+ <div class="setting"><label for="invert-look">反转视角（上下）</label><input id="invert-look" type="checkbox"></div>
+ <p>鸟瞰时拖动旋转，滚轮缩放，右键拖动平移。步行与飞行使用 WASD，按 Shift 加速。飞行时按空格上升，按 C 下降。</p><p>点击场景可锁定鼠标，按 Esc 退出。触屏可拖动视角，用左下方向键移动，飞行时按“升”或“降”调整高度。</p>
+</div></dialog>
+<dialog id="onboarding"><div class="modal"><header><h2>欢迎来到北工大平乐园校区</h2><button class="icon close" aria-label="关闭">×</button></header>
+ <p>这是一份依据卫星影像与实景照片搭建的三维校园模型，帮助你快速认识平乐园校区。</p>
+ <ul>
+  <li><b>鸟瞰 / 步行 / 飞行</b> — 顶部工具栏可切换三种浏览模式。</li>
+  <li><b>校园图鉴</b> — 左侧列表可搜索楼宇，点击查看介绍并一键前往。</li>
+  <li><b>取景</b> — 顶部“取景”提供常用机位，也可一键开始自动导览。</li>
+ </ul>
+ <div class="setting" style="border-top:0;justify-content:flex-end;gap:10px">
+  <button class="icon" id="onboarding-tour">开始自动导览</button>
+  <button class="action" id="onboarding-start">知道了，开始探索</button>
+ </div>
+</div></dialog>
+<dialog id="credits"><div class="modal"><header><h2>地图资料与建模说明</h2><button class="icon close" aria-label="关闭">×</button></header>
+ <p id="coverage"></p>
+ <p><a href="docs/compare/建筑逐栋核对.html" target="_blank" rel="noopener">逐栋核对 · 建筑轮廓、尺寸与来源</a></p>
+ <p>建筑平面依据地理数据与卫星影像。楼宇卡片附有外立面、设计案例和工程资料的来源链接，打开外部来源需要联网。公开版不附地图截图、第三方实拍或扫描纹理。科学楼、逸夫图书馆、校医院、三教和奥运场馆标注了公开工程尺寸，缺少工程数据的楼宇标注模型估高。场景可游览建筑外部和开放场地。</p>
+ <details><summary>按楼宇查看立面、剖面与尺寸资料</summary><ul><li><strong>逸夫图书馆</strong><br>设计方发布立面图、剖面图和摄影。年鉴给出 23.9 m 檐高。地上楼层按设计方的五层口径。屋顶采光位置曾参考项目影像。<br><a target="_blank" rel="noopener" href="https://www.archina.com/index.php?a=show&amp;g=works&amp;id=9872&amp;m=index">建筑设计图</a> · <a target="_blank" rel="noopener" href="https://admissions.bjut.edu.cn/__local/D/21/E4/8EC3A0C2D387811EF79A842B9B8_9EF60F6C_99192.jpg">校方斜拍</a> · <a target="_blank" rel="noopener" href="https://zjw.beijing.gov.cn/bjjs/resource/cms/article/10933504/325829211/2022062910125428584.pdf#page=92">建设年鉴</a> · <a target="_blank" rel="noopener" href="https://www.gooood.cn/interior-design-of-yifu-library-in-beijing-university-of-technology-by-wau-design.htm">室内剖轴测</a></li>
+<li><strong>校医院</strong><br>设计方给出 22 m 建筑高度。地面照片可核对入口雨篷、红砖花格与白色种植格栅。<br><a target="_blank" rel="noopener" href="https://10atelier.cadg.com.cn/cn/project/detail/100/">设计说明</a> · <a target="_blank" rel="noopener" href="https://ishare.ifeng.com/c/s/v002fFhCeXLu7Z7iH8eRWQYAWXEPjCYPdzuQ8i-_4LDJlJCw__">立面实拍</a></li>
+<li><strong>第三教学楼</strong><br>工程招标明确建筑高度 23.95 m、5 层。采光井位置曾参考项目影像。<br><a target="_blank" rel="noopener" href="https://ggzyfw.beijing.gov.cn/jyxxgcjszbjh/20260403/5484659.html">工程招标</a></li>
+<li><strong>第四教学楼与艺术楼</strong><br>校方照片可看清四教西端红色框内的浅色楼梯，以及艺术楼的深色水平格栅、红砖和入口大台阶。艺术楼以北，三处深色合院工作室建于首层实验用房上的公共平台，南广场沿艺术楼西侧的大台阶可登台。设计方另记载整个东区组团有四处地下庭院，其边界和深度待核。<br><a target="_blank" rel="noopener" href="https://cuikaistudio.cadg.com.cn/pro/184/">建筑师项目</a> · <a target="_blank" rel="noopener" href="https://admissions.bjut.edu.cn/__local/F/84/75/E2577833E71361CDEB4C186F496_1AD94178_190AC.jpg">四教实拍</a> · <a target="_blank" rel="noopener" href="https://admissions.bjut.edu.cn/__local/D/10/85/AF1531E28C79E09AC6F9F28403E_A45C7E66_88EBB.jpg">艺术楼实拍</a></li>
+<li><strong>奥林匹克体育馆</strong><br>比赛馆高 27.1 m，热身馆高 15.5 m。主馆椭圆屋盖长 141 m、宽 105 m。中央圆形穹顶跨度 93 m、矢高 9.3 m。模型按剖面生成球冠，外挑坡度近似。热身馆屋盖长、短向跨度为 62.272 m、46.520 m，起拱高度为外观估计。两馆天窗分布曾参考项目影像。 <a target="_blank" rel="noopener" href="https://www.ajer.org/papers/Vol-9-issue-5/P0905159169.pdf#page=4">主馆屋盖平面尺寸</a> · <a target="_blank" rel="noopener" href="https://ptmc.tongji.edu.cn/yyljs/article/pdf/201103003#page=1">穹顶矢高</a> · <a target="_blank" rel="noopener" href="https://pubs.cstam.org.cn/data/article/wee/preview/pdf/sjdzgc200703007.pdf#page=3">热身馆网壳</a><br><a target="_blank" rel="noopener" href="https://zjw.beijing.gov.cn/bjjs/kjcxytg/jzyxjsyysfgc/ysgs/743807707/index.shtml">工程验收</a> · <a target="_blank" rel="noopener" href="https://admissions.bjut.edu.cn/__local/4/09/22/9681A797FC7CD53CFCB419E47E5_2BDEDB7B_68EA3.jpg">地面实拍</a> · <a target="_blank" rel="noopener" href="https://journal.bjut.edu.cn/bjgydxxb/cn/article/pdf/preview/10.3969/j.issn.0254-0037.2008.10.009.pdf#page=2">论文剖面</a></li>
+<li><strong>科学楼与人文楼</strong><br>科学楼按工程验收资料设置主体 13 层、局部 15 层和 62.5 m 檐高。南北中央幕墙、屋面钢架和人文楼的红色拱梁另结合实拍建模。<br><a target="_blank" rel="noopener" href="https://zjw.beijing.gov.cn/bjjs/kjcxytg/jzyxjsyysfgc/ysgs/743807804/index.shtml">科学楼工程验收</a><br><a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:%E5%8C%97%E5%B7%A5%E5%A4%A7%E7%A7%91%E5%AD%A6%E6%A5%BC01.jpg">科学楼高清立面</a> · <a target="_blank" rel="noopener" href="https://admissions.bjut.edu.cn/__local/8/E4/E9/3D8C85E63A53DB124302403D1E0_D7BBFA9A_72047.jpg">科学楼实拍</a> · <a target="_blank" rel="noopener" href="https://admissions.bjut.edu.cn/__local/5/BF/D1/D89FE8DE9ECF389C57FB1B889D5_2D13E662_17FD6.jpg">人文楼实拍</a> · <a target="_blank" rel="noopener" href="https://admissions.bjut.edu.cn/__local/B/37/31/A88617569FC7C0A9211C4ED64F3_6F560960_32A68.jpg">人文楼顶视</a></li>
+<li><strong>大礼堂、游泳馆、信息楼、经管楼与“三面红旗”</strong><br>依据北工大官方校园图集、Wikimedia Commons 与高精航拍阴影反演重建大礼堂正西白色巨框门廊、游泳馆蔚蓝弧形金属穹顶、信息楼 4 联圆舷窗与环形绿地庭院、经管楼切角采光顶与分层回廊、工大建国饭店三层裙房和L形客房楼及城建/软件/实训楼红砖生态屋顶。<br><a target="_blank" rel="noopener" href="https://admissions.bjut.edu.cn/__local/5/FB/90/7A1985533FD803063D8246B626B_FE0350FD_1AB5F.jpg">大礼堂实拍</a> · <a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:%E5%8C%97%E5%B7%A5%E5%A4%A7%E4%BF%A1%E6%81%AF%E6%A5%BC%E5%A4%96%E6%99%AF01.jpg">信息楼圆窗实拍</a> · <a target="_blank" rel="noopener" href="https://admissions.bjut.edu.cn/__local/C/DF/B9/193A13E3133D59EE97A820DE49F_20F494C9_1BA3A.jpg">信息楼庭院</a> · <a target="_blank" rel="noopener" href="https://admissions.bjut.edu.cn/__local/9/00/29/4496D7564F912E7BBE6C243C2C0_487F7320_20690.jpg">经管楼中庭</a></li>
+<li><strong>西区与跨西大望路人行天桥</strong><br>结合西区高精航拍阴影反演校准基础楼 36 m 高度、建工西楼锯齿采光天窗，并按 OSM 矢量坐标重建跨西大望路南北两座过街人行天桥。<br><a target="_blank" rel="noopener" href="https://admissions.bjut.edu.cn/xysh/bgdyx/xydt.htm">北工大官方实景图集</a></li></ul></details>
+ <ul>
+   <li><a target="_blank" rel="noopener" href="https://yanzhao.bjut.edu.cn/info/1021/1178.htm">北京工业大学 · 平乐园校区总平面图</a></li>
+  <li><a target="_blank" rel="noopener" href="docs/compare/银杏大道四季.html">银杏大道 · 同机位季节对照</a></li>
+ <li><a target="_blank" rel="noopener" href="docs/compare/南看台与信息楼实景对照.html">南看台与信息楼东楼 · 同机位对照</a></li>
+ <li><a target="_blank" rel="noopener" href="docs/compare/三处实景改模对照.html">西门与两栋宿舍 · 机位与建模记录</a></li>
+  <li><a target="_blank" rel="noopener" href="https://admissions.bjut.edu.cn/xysh/bgdyx/xydt.htm">北京工业大学 · 校园实景</a></li>
+  <li><a target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright">© OpenStreetMap 贡献者 · 校园与周边地理数据 · ODbL</a> · <button id="data-export" class="action">导出场景 JSON</button> <button id="footprint-export" class="action">导出校园楼宇 GeoJSON</button></li>
+  <li><a target="_blank" rel="noopener" href="https://polyhaven.com/license">Poly Haven · CC0 植物网格（材质与天空在本地生成）</a></li>
+  <li><a target="_blank" rel="noopener" href="https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9">Esri World Imagery · 卫星影像对照</a></li>
+  <li><a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:South_gate_of_Beijing_University_of_Technology_(20241022154233).jpg">Wikimedia Commons · 南门实景参考</a></li>
+  <li><a target="_blank" rel="noopener" href="https://zjw.beijing.gov.cn/bjjs/kjcxytg/jzyxjsyysfgc/ysgs/743807707/index.shtml">北京市住房城乡建设委 · 体育馆工程资料</a></li>
+ </ul>
+</div></dialog>
+{{INLINE_SCRIPTS}}</body>
+</html>
